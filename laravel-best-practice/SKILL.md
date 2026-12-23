@@ -1,16 +1,15 @@
 ---
 name: laravel-best-practice
-description: >
-  Panduan Laravel dan Livewire untuk membuat, mengubah, me-review, dan me-refactor kode. Gunakan untuk tugas arsitektur, validasi, otorisasi, query database, raw SQL, performa, integrasi API, testing, dan Blade.
+description: Panduan Laravel dan Livewire untuk membuat, mengubah, me-review, dan me-refactor kode. Gunakan untuk tugas arsitektur, validasi, otorisasi, query database, raw SQL, performa, integrasi API, testing, dan Blade.
 ---
 
 # Laravel Best Practice
 
-**Target:** Laravel 11+ dan PHP 8.3+.
+**Target:** Laravel 11+, PHP 8.3+, dan Livewire 3+.
 
-Sebelum mengubah kode, periksa versi Laravel, PHP, Livewire, database, dan dependency yang digunakan project. Untuk versi di luar target, verifikasi kompatibilitas sebelum menerapkan aturan.
+**Prioritas:** `CRITICAL` (keamanan atau integritas data), `HIGH` (performa atau maintainability), `MEDIUM` (konsistensi dan kerapian).
 
-Cek versi di `composer.json` / `composer.lock` (laravel/framework, livewire/livewire, php) dan driver database di `config/database.php`.
+Sebelum mengubah kode, cek versi Laravel, PHP, dan Livewire di `composer.json` / `composer.lock`, serta driver database di `config/database.php`. Untuk versi di luar target, verifikasi kompatibilitas sebelum menerapkan aturan.
 
 ## Prinsip Utama
 
@@ -25,13 +24,12 @@ Cek versi di `composer.json` / `composer.lock` (laravel/framework, livewire/live
 ## Aturan Kritis
 
 - Validasi input dan lakukan otorisasi pada sisi server.
-- Gunakan binding untuk nilai dinamis dalam raw SQL.
+- Gunakan binding untuk nilai dinamis dalam raw SQL: named binding untuk raw SQL penuh, `?` di method `*Raw()` query builder.
 - Gunakan allowlist untuk identifier dan sorting SQL dinamis.
-- Jangan tampilkan atau mencatat credential dan data sensitif.
+- Lindungi model dari mass assignment dengan `$fillable`; jangan gabungkan `$guarded = []` dengan `$request->all()`.
 - Gunakan transaction untuk operasi tulis yang saling bergantung pada koneksi database yang sama.
-- Lindungi model dari mass assignment (`$fillable`), jangan `$guarded = []`
-  dengan `$request->all()`.
 - Escape output Blade; gunakan `{!! !!}` hanya untuk HTML yang sudah disanitasi.
+- Jangan tampilkan atau mencatat credential dan data sensitif.
 
 ## Referensi Berdasarkan Tugas
 
@@ -41,7 +39,7 @@ Baca file berikut saat mengerjakan atau me-review area terkait:
 |---|---|
 | Controller, service, struktur | `references/architecture.md` |
 | Validasi dan otorisasi | `references/validation-authorization.md` |
-| Eloquent, raw SQL, CTE, migration | `references/database-queries.md` |
+| Eloquent, raw SQL, CTE, migration, index | `references/database-queries.md` |
 | Konfigurasi dan keamanan | `references/security.md` |
 | Komponen Livewire | `references/livewire.md` |
 | Queue, cache, pagination, performa | `references/performance.md` |
@@ -52,4 +50,5 @@ Baca file berikut saat mengerjakan atau me-review area terkait:
 Untuk tugas yang mencakup beberapa area, baca semua referensi yang relevan. Terapkan pengecualian dan periksa catatan versi sebelum menggunakan contoh kode.
 
 ## Saat Review
-Cek urut: otorisasi → validasi → query (N+1, binding) → transaction → error handling → test. Laporkan temuan dengan prioritasnya.
+
+Cek berurutan: otorisasi → validasi → query (N+1, binding) → transaction → error handling → test. Laporkan setiap temuan dengan prioritasnya (`CRITICAL`, `HIGH`, `MEDIUM`), lokasi file, dan saran perbaikan.
